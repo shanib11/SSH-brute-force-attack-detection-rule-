@@ -1,0 +1,4 @@
+index=* sourcetype=linux_secure "Failed password" earliest=-10m@m latest=now
+| rex "(?i)sshd\[\d+\]: Failed password for .* from (?<src_ip>\d+\.\d+\.\d+\.\d+)"
+| stats count as failed_attempts by src_ip
+| where failed_attempts > 5
